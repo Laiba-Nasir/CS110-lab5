@@ -1,38 +1,150 @@
+body {
+    background-color: #2d2d2d;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ========== 
+
+MAIN LAYOUT FOR SIDEBAR + ARTICLES TO BE SIDE - BY SIDE  ========== */
 .App {
-  text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* =====>> title is full width  */
+.App h1 {
+    width: 100%;
+    text-align: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ========>>>>> SIDEBAR ========== */
+.sidebar {
+    background-color: #e0e0e0;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    height: fit-content;
+    min-width: 180px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.sidebar label {
+    display: block;
+    margin: 5px 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.sidebar input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    margin-left: 20px;
+    border-radius: 5px;
+    border: 1px solid #999;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* =====>>> article section */
+.articles-section {
+    flex: 1;
+}
+
+/* two-column grid */
+.articles-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.column {
+    flex: 1;
+}
+
+/* ======>> indiv article card */
+.article-card {
+    background-color: #c0c0c0;
+    color: black;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.article-card img {
+    width: 120px;
+    border-radius: 5px;
+}
+
+.article-info {
+    flex: 1;
+}
+
+.article-info h3 {
+    margin: 0 0 8px 0;
+}
+
+.article-info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.date {
+    color: #555;
+    font-size: 12px;
+    float: right;
+}
+
+/* ==========>>>>> error cards  */
+.error-card {
+    opacity: 0.7;
+}
+
+.placeholder-image {
+    width: 120px;
+    height: 80px;
+    background-color: #999;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+/* =======>> pgination ptns  */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e0e0e0;
+    color: black;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pagination button.active {
+    background-color: #666;
+    color: white;
+}
+
+.pagination button:hover {
+    background-color: #999;
+}
+
+/*  ===>> reponsive ===> under 900px collapse to 1 colum */
+@media (max-width: 900px) {
+    .App {
+        flex-direction: column;
+    }
+
+    .articles-grid {
+        flex-direction: column;
+    }
 }
